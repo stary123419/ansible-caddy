@@ -1,0 +1,13 @@
+---
+- name: Install dependencies
+  ansible.builtin.apt:
+    name: wget
+    state: present
+    update_cache: true
+
+- name: Download Caddy l4 binary
+  ansible.builtin.get_url:
+    url: "{{ caddy_l4_binary_url }}"
+    dest: "{{ caddy_path }}"
+    mode: "0755"
+    checksum: "sha256:90fe88826a64293c671a9ab989f1a85ffd6c27cd1ceb01551f94968d197ace4d"

@@ -1,0 +1,42 @@
+# {{ ansible_managed }}
+
+{% if caddy_l4_proxy_enabled is defined and caddy_l4_proxy_enabled %}
+{
+  layer4 {
+{% for svc in caddy_config %}
+{% if svc.caddy_l4_proxy is defined and svc.caddy_l4_proxy %}
+    {{ svc.domain }} {
+      @trusted_ips remote_ip {{ svc.caddy_trusted_ips | join(' ') }}
+      route @trusted_ips {
+        proxy {{ svc.upstream }}
+      }
+    }
+{% endif %}
+{% endfor %}
+  }
+}
+{% endif %}
+{% for svc in caddy_config %}
+{% if svc.caddy_trusted_ips is defined and svc.caddy_l4_proxy is not defined %}
+{{ svc.domain }} {
+{% if svc.caddy_public_paths is defined and svc.caddy_public_paths %}
+{% for path in svc.caddy_public_paths %}
+  handle {{ path }} {
+    reverse_proxy {{ svc.upstream }}
+  }
+{% endfor %}
+{% endif %}
+  @trusted remote_ip {{ svc.caddy_trusted_ips | join(' ') }}
+  handle @trusted {
+    reverse_proxy {{ svc.upstream }}
+  }
+  handle {
+    respond 403
+  }
+}
+{% elif svc.caddy_l4_proxy is not defined %}
+{{ svc.domain }} {
+  reverse_proxy {{ svc.upstream }}
+}
+{% endif %}
+{% endfor %}

@@ -1,0 +1,7 @@
+---
+- name: restart caddy
+  systemd:
+    name: caddy
+    enabled: true
+    state: restarted
+    daemon_reload: true

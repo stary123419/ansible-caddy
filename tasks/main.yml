@@ -1,0 +1,26 @@
+---
+- name: add keys for Caddyserver
+  apt_key:
+    url: https://dl.cloudsmith.io/public/caddy/stable/gpg.key
+    state: present
+
+- name: add repository for Caddyserver
+  apt_repository:
+    repo: "deb https://dl.cloudsmith.io/public/caddy/stable/deb/debian any-version main"
+    state: present
+
+- name: install Caddyserver
+  apt:
+    name: caddy
+    update_cache: true
+
+- name: copy Caddyfile
+  template:
+    src: Caddyfile.j2
+    dest: /etc/caddy/Caddyfile
+    mode: "0644"
+  notify: restart caddy
+
+- name: Include tasks l4-proxy
+  ansible.builtin.include_tasks: l4-proxy.yml
+  when: caddy_l4_proxy_enabled is defined and caddy_l4_proxy_enabled

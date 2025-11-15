@@ -1,0 +1,11 @@
+---
+caddy_trusted_ips:
+  - 0.0.0.0/0
+caddy_l4_binary_url: https://caddyserver.com/api/download?os=linux&arch=amd64&p=github.com%2Fmholt%2Fcaddy-l4&idempotency=3338476034159
+caddy_path: /usr/bin/caddy
+caddy_l4_proxy_enabled: false
+caddy_config: []
+# - domain: ""
+#   caddy_l4_proxy: "{{ caddy_l4_proxy_enabled }}"
+#   caddy_trusted_ips: "{{ caddy_trusted_ips }}"
+#   upstream: 0.0.0.0
